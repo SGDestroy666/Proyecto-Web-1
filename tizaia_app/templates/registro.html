@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiza.ia — Crear cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <section class="pantalla-acceso">
+    <div class="card-acceso">
+      <div class="logo">
+        <span class="logo-tiza"></span>
+        <h1>Tiza</h1>
+        <span class="ia">IA</span>
+      </div>
+      <p class="eslogan">Crea tu cuenta institucional</p>
+
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, texto in mensajes %}
+          <div class="flash {{ categoria }}">{{ texto }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('registro') }}">
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Ana Martínez" required>
+        </div>
+        <div class="campo">
+          <label for="institucion">Institución educativa</label>
+          <input type="text" id="institucion" name="institucion" placeholder="Ej: Colegio San José">
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico *</label>
+          <input type="email" id="correo" name="correo" placeholder="nombre@institucion.edu.co" required>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña *</label>
+          <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="campo">
+          <label for="rol">Plan de suscripción</label>
+          <select id="rol" name="rol">
+            <option value="basico">Plan Básico ($20.000 COP/mes)</option>
+            <option value="avanzado">Plan Avanzado / RAG ($100.000 COP/mes)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primario">Crear cuenta</button>
+      </form>
+
+      <p class="enlace-acceso">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+    </div>
+  </section>
+</body>
+</html>

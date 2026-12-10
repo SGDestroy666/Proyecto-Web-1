@@ -1,0 +1,62 @@
+===========================================================
+  TIZA.IA — Plataforma Web de Consultas Jurídicas con IA
+  Proyecto Web 1 — Stack 3 (Python + Flask + SQLite)
+===========================================================
+
+-----------------------------------------------------------
+CÓMO CORRER EL PROYECTO EN TU COMPUTADOR (Windows)
+-----------------------------------------------------------
+
+1) Instala Python desde python.org/downloads/windows
+   ⚠️ MARCA la casilla "Add python.exe to PATH" al instalar.
+
+2) Abre esta carpeta en VS Code (Archivo -> Abrir carpeta).
+
+3) Abre una terminal en VS Code (menú Terminal -> New Terminal)
+   y escribe estos comandos, uno por uno:
+
+   pip install -r requirements.txt
+
+4) Configura tu API key de Gemini (reemplaza TU_CLAVE por la real):
+
+   En Windows (PowerShell):
+     $env:GEMINI_API_KEY="TU_CLAVE"
+     python app.py
+
+   (En Mac/Linux sería:  export GEMINI_API_KEY="TU_CLAVE"  y luego  python app.py )
+
+5) Abre tu navegador en:  http://127.0.0.1:5000
+
+6) Regístrate con un correo y contraseña, inicia sesión y prueba una consulta.
+
+-----------------------------------------------------------
+ESTRUCTURA (Patrón MVC)
+-----------------------------------------------------------
+  app.py              -> Controlador: las rutas y la lógica del servidor
+  templates/          -> Vistas: las páginas HTML (login, registro, app)
+  static/estilos.css  -> Diseño de marca Tiza.ia (verde pizarrón)
+  data/tizaia.db      -> Base de datos SQLite (se crea sola al arrancar)
+  requirements.txt    -> Lista de librerías necesarias
+
+-----------------------------------------------------------
+REQUERIMIENTOS CUBIERTOS
+-----------------------------------------------------------
+  RF-01  Interfaz de consulta (prompt + botón enviar)
+  RF-02  Consumo de API REST de Gemini vía POST (desde el backend)
+  RF-03  Contexto individual por consulta
+  RF-04  Historial de consultas por usuario (en SQLite)
+  RF-06  Registro de suscriptores
+  RF-07  Autenticación (login con correo y contraseña)
+  RF-08  Control de acceso por roles (básico / avanzado)
+  RF-09  Gestión de sesiones (Flask sessions)
+  RF-10  Guía de estilo "pizarrón" (verdes + logo Tiza.ia)
+  RF-11  Arquitectura de información (consulta central + panel historial)
+  RNF-01 Contraseñas hasheadas (werkzeug, nunca texto plano)
+  RNF-02 Autenticación nivel básico (hash en BD propia)
+  RNF-05 Arquitectura orientada a servicios (intercambio JSON)
+  RNF-06 Patrón MVC, sin código espagueti
+  RNF-07 Costo cero (Flask, SQLite: todo gratuito)
+
+  NO incluidos (marcados como "Could Have / investigación" o excluidos):
+  RF-13  Pasarela de pagos (excluido por indicación)
+  RF-14 / RF-15  Cifrado (alcance investigativo)
